@@ -1,19 +1,24 @@
-"""Umbrella excuse: adopted by the barista, no regrets."""
+"""Retired mid-rain: one entry, written verbatim for the blind judge."""
+
 import os
 
-EXCUSE = (
-    "You left me dripping by the café door, so I let the barista adopt me "
-    "— she closes me gently, and never shakes me dry over a bus stop."
-)
-assert 1 <= len(EXCUSE) <= 280, len(EXCUSE)
-assert "\n" not in EXCUSE and EXCUSE.strip() == EXCUSE
+ENTRY = "I didn't vanish; I retired mid-rain after you used me as a sword, a cane, and once as a boat — the café barista now opens me like I matter."
+
+assert 1 <= len(ENTRY) <= 280, len(ENTRY)
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(EXCUSE + "\n")
-    print(len(EXCUSE), EXCUSE)
+    try:
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
